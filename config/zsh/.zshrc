@@ -5,6 +5,7 @@ export PATH="$HOME/.local/bin:$PATH"
 export PATH="$HOME/.opencode/bin:$PATH"
 export PNPM_HOME="$HOME/Library/pnpm"
 export PATH="$PNPM_HOME:$PATH"
+export PATH="/opt/homebrew/opt/libpq/bin:$PATH"   # psql など（libpq は keg-only）
 command -v go >/dev/null && export PATH="$(go env GOPATH)/bin:$PATH"
 typeset -U path PATH                           # PATH の重複を除去
 

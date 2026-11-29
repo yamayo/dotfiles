@@ -8,30 +8,39 @@ export PATH="$PNPM_HOME:$PATH"
 command -v go >/dev/null && export PATH="$(go env GOPATH)/bin:$PATH"
 typeset -U path PATH                           # PATH の重複を除去
 
+# ---------- oh-my-zsh ----------
+export ZSH="$HOME/.oh-my-zsh"
+ZSH_THEME="agnoster"
+DEFAULT_USER="$USER"                           # agnoster で user@host を隠す
+zstyle ':omz:update' mode reminder
+
+# 外部プラグインが無ければ取得（新しいマシン用）
+() {
+  local repo dir
+  for repo in zsh-users/zsh-autosuggestions zsh-users/zsh-syntax-highlighting zsh-users/zsh-completions; do
+    dir="${ZSH_CUSTOM:-$ZSH/custom}/plugins/${repo:t}"
+    [[ -d $dir ]] || git clone -q --depth=1 "https://github.com/$repo" "$dir"
+  done
+}
+fpath+="${ZSH_CUSTOM:-$ZSH/custom}/plugins/zsh-completions/src"
+
+plugins=(
+  git
+  mise
+  direnv
+  zoxide
+  zsh-autosuggestions
+  zsh-syntax-highlighting                      # 最後に置く
+)
+source "$ZSH/oh-my-zsh.sh"
+
 # ---------- history ----------
-HISTFILE=~/.zsh_history
 HISTSIZE=100000
 SAVEHIST=100000
-setopt share_history hist_ignore_all_dups hist_ignore_space hist_reduce_blanks extended_history
+setopt hist_ignore_all_dups hist_reduce_blanks
 
 # ---------- options ----------
-setopt auto_cd auto_pushd pushd_ignore_dups interactive_comments no_beep
-bindkey -e
-
-# ---------- plugins (sheldon) ----------
-eval "$(sheldon source)"
-
-# ---------- completion ----------
-autoload -Uz compinit && compinit -C
-zstyle ':completion:*' matcher-list 'm:{a-z}={A-Z}'   # 大文字小文字を区別しない
-zstyle ':completion:*' menu select
-zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
-
-# ---------- tools ----------
-eval "$(mise activate zsh)"
-eval "$(direnv hook zsh)"
-eval "$(zoxide init zsh)"
-eval "$(starship init zsh)"
+setopt auto_cd interactive_comments no_beep
 
 # ---------- aliases ----------
 alias g=git

@@ -1,6 +1,5 @@
 # ---------- env ----------
 export EDITOR=nvim
-export PATH="$HOME/.rd/bin:$PATH"            # Rancher Desktop
 export PATH="$HOME/.local/bin:$PATH"
 export PATH="$HOME/.opencode/bin:$PATH"
 export PNPM_HOME="$HOME/Library/pnpm"

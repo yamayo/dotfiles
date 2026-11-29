@@ -1,5 +1,3 @@
-tap "homebrew/bundle"
-tap "homebrew/services"
 tap "stablyai/orca"
 brew "act"
 brew "aws-sso-util"

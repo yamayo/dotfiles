@@ -3,6 +3,8 @@ export EDITOR=nvim
 export PATH="$HOME/.rd/bin:$PATH"            # Rancher Desktop
 export PATH="$HOME/.local/bin:$PATH"
 export PATH="$HOME/.opencode/bin:$PATH"
+export PNPM_HOME="$HOME/Library/pnpm"
+export PATH="$PNPM_HOME:$PATH"
 command -v go >/dev/null && export PATH="$(go env GOPATH)/bin:$PATH"
 typeset -U path PATH                           # PATH の重複を除去
 

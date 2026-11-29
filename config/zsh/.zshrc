@@ -1,7 +1,6 @@
 # ---------- env ----------
 export EDITOR=nvim
 export PATH="$HOME/.local/bin:$PATH"
-export PATH="$HOME/.opencode/bin:$PATH"
 export PNPM_HOME="$HOME/Library/pnpm"
 export PATH="$PNPM_HOME:$PATH"
 export PATH="/opt/homebrew/opt/libpq/bin:$PATH"   # psql など（libpq は keg-only）

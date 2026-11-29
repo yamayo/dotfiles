@@ -65,6 +65,7 @@ cask "spotify"
 cask "tailscale-app"
 cask "visual-studio-code"
 cask "zoom"
+mas "Amphetamine", id: 937984704
 mas "Keynote", id: 409183694
 mas "Kindle", id: 302584613
 mas "Magnet", id: 441258766

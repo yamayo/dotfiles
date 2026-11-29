@@ -42,7 +42,6 @@ alias vi=vim
 alias v=vi
 alias pn=pnpm
 alias gcurl='curl -H "Authorization: Bearer $(gcloud auth print-access-token)" -H "Content-Type: application/json" '
-alias awsume='. awsume'
 
 # ---------- functions ----------
 mkd() { command mkdir -p "$1" && cd "$1" }
